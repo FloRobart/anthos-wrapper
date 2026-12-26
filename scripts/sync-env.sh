@@ -15,7 +15,7 @@ readonly GITHUB_FILES_URL="https://raw.githubusercontent.com/FloRobart"
 # Same branch as the includes of docker-compose.yml
 readonly RELEASE_BRANCH="main"
 
-readonly APP_PUBLIC_URL="https://anthos.florobart.fr"
+readonly APP_PUBLIC_URL="https://app.anthos.florobart.fr"
 readonly API_PUBLIC_URL="https://api.anthos.florobart.fr"
 readonly AUTH_PUBLIC_URL="https://api.floraccess.florobart.fr"
 

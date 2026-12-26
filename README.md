@@ -140,8 +140,8 @@ Les fichiers de `secrets/` sont lisibles par tous sur la machine, parce que chaq
     docker login dhi.io
     ```
 
-- **Les ports 80 et 443 libres**, donc aucun autre Traefik lancé sur ce serveur, et **les domaines qui pointent vers le serveur** : `anthos.florobart.fr` et `api.anthos.florobart.fr`.
-- **Un serveur d'authentification joignable** (FlorAccess, `https://api.floraccess.florobart.fr`). Il ne fait pas partie de ce dépôt : sans lui, l'application s'affiche mais personne ne peut se connecter. L'API l'appelle par son adresse publique, qui doit donc répondre depuis le serveur lui-même. L'application web l'appelle depuis le navigateur : son `CORS_ALLOWED_ORIGINS` doit contenir `https://anthos.florobart.fr`.
+- **Les ports 80 et 443 libres**, donc aucun autre Traefik lancé sur ce serveur, et **les domaines qui pointent vers le serveur** : `app.anthos.florobart.fr` et `api.anthos.florobart.fr`.
+- **Un serveur d'authentification joignable** (FlorAccess, `https://api.floraccess.florobart.fr`). Il ne fait pas partie de ce dépôt : sans lui, l'application s'affiche mais personne ne peut se connecter. L'API l'appelle par son adresse publique, qui doit donc répondre depuis le serveur lui-même. L'application web l'appelle depuis le navigateur : son `CORS_ALLOWED_ORIGINS` doit contenir `https://app.anthos.florobart.fr`.
 - **De la place sur le disque** pour les fichiers de musique (voir [Données](#données)), et pour leurs sauvegardes si elles restent sur le serveur.
 - **Des dépôts conformes à [ces règles](#ce-quun-dépôt-doit-respecter), publiés sur `main`.**
 
@@ -305,8 +305,8 @@ Les sauvegardes sont sur le même disque que les données : **il faut aussi les 
 `backup.sh` et `backup-env.sh` peuvent aussi se lancer **depuis ta machine**, à travers SSH : la sauvegarde est écrite directement chez toi, ce qui en fait aussi la copie hors du serveur. Il suffit d'avoir ce dépôt sur ta machine, sans `env/` ni `age`.
 
 ```bash
-./scripts/backup.sh -p 2222 -o ~/sauvegardes/anthos floris@anthos.florobart.fr:/srv/anthos-wrapper
-./scripts/backup-env.sh -p 2222 -o ~/sauvegardes/anthos floris@anthos.florobart.fr:/srv/anthos-wrapper
+./scripts/backup.sh -p 2222 -o ~/sauvegardes/anthos floris@app.anthos.florobart.fr:/srv/anthos-wrapper
+./scripts/backup-env.sh -p 2222 -o ~/sauvegardes/anthos floris@app.anthos.florobart.fr:/srv/anthos-wrapper
 ```
 
 - **La source** est le dossier `anthos-wrapper` du serveur, écrit comme pour `scp` : `[utilisateur@]serveur:chemin`, avec un chemin absolu ou relatif au dossier personnel. Un chemin sans `serveur:` désigne un dossier de ta machine. Sans source, c'est le dossier du script.
