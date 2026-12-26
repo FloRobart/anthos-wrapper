@@ -70,7 +70,7 @@ Options :
 Exemples :
   $(basename "$0")
   BACKUP_TRACK_FILES=false $(basename "$0")
-  $(basename "$0") -p 2222 -o ~/sauvegardes floris@anthos.florobart.fr:/srv/anthos-wrapper
+  $(basename "$0") -p 2222 -o ~/sauvegardes floris@app.anthos.florobart.fr:/srv/anthos-wrapper
 EOF
 }
 
